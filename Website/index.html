@@ -1,0 +1,432 @@
+<!DOCTYPE HTML>
+<!--
+	Prologue by HTML5 UP
+	html5up.net | @n33co
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Columbia University EECS E4764 IoT Project Report #2</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
+		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
+	</head>
+	<body>
+
+		<!-- Header -->
+			<div id="header">
+
+				<div class="top">
+
+					<!-- Logo -->
+						<div id="logo">
+							<!-- <span class="image avatar48"><img src="images/avatar.jpg" alt="" /></span> -->
+							<h1 id="title">SAFE: Sensing Analysis for Fire Emergencies</h1>
+							<p>Columbia University <br>
+								EECS E4764 Fall'25 <br>
+								Artificial Intelligence of Things<br>
+								Team 2 Project Report
+							</p>
+						</div>
+
+					<!-- Nav -->
+						<nav id="nav">
+							<!--
+
+								Prologue's nav expects links in one of two formats:
+
+								1. Hash link (scrolls to a different section within the page)
+
+								   <li><a href="#foobar" id="foobar-link" class="icon fa-whatever-icon-you-want skel-layers-ignoreHref"><span class="label">Foobar</span></a></li>
+
+								2. Standard link (sends the user to another page/site)
+
+								   <li><a href="http://foobar.tld" id="foobar-link" class="icon fa-whatever-icon-you-want"><span class="label">Foobar</span></a></li>
+
+							-->
+							<ul>
+								<li><a href="#top" id="top-link" class="skel-layers-ignoreHref"><span class="icon fa-home">Abstract</span></a></li>
+								<li><a href="#motivation" id="motivation-link" class="skel-layers-ignoreHref"><span class="icon fa-th">Motivation</span></a></li>
+								<li><a href="#system" id="system-link" class="skel-layers-ignoreHref"><span class="icon fa-th">System</span></a></li>
+								<li><a href="#results" id="results-link" class="skel-layers-ignoreHref"><span class="icon fa-th">Results</span></a></li>
+								<li><a href="#references" id="references-link" class="skel-layers-ignoreHref"><span class="icon fa-th">References</span></a></li>
+								<li><a href="#team" id="team-link" class="skel-layers-ignoreHref"><span class="icon fa-user">Our Team</span></a></li>
+								<li><a href="#contact" id="contact-link" class="skel-layers-ignoreHref"><span class="icon fa-envelope">Contact</span></a></li>
+							</ul>
+						</nav>
+
+				</div>
+
+				<div class="bottom">
+
+					<!-- Social Icons -->
+						<ul class="icons">
+							<li><a href="#" class="icon fa-twitter"><span class="label">Twitter</span></a></li>
+							<li><a href="#" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
+							<li><a href="#" class="icon fa-github"><span class="label">Github</span></a></li>
+							<li><a href="#" class="icon fa-dribbble"><span class="label">Dribbble</span></a></li>
+							<li><a href="#" class="icon fa-envelope"><span class="label">Email</span></a></li>
+						</ul>
+
+				</div>
+
+			</div>
+
+		<!-- Main -->
+			<div id="main">
+
+				<!-- Intro -->
+					<section id="top" class="one dark cover">
+						<div class="container">
+
+								<iframe width="560" height="315" src="https://www.youtube.com/embed/_BPiufrMtG4?si=WyE5ClfM6Uxi1U1X" frameborder="0" allowfullscreen></iframe>
+
+								<h2 class="alt">SAFE</h2>
+								<p>Sensing Analysis for Fire Emergencies</p>
+								<p>As of December 1, 2025, there have been a total of 7,855 wildfires spanning 525,208 acres in the state of California alone. With this in mind, we were inspired to create a distributed sensor network that predicts the risk of wildfires using real-time geographical data such as humidity, temperature, soil moisture and vegetation growth. Individually, a “node” comes equipped with an ESP32 microcontroller and an array of sensors to gather information about the state of its environment. Nodes also come with a LoRa module, enabling long-distance data transmission to a central base station receiver (in this case, implemented using a Raspberry Pi Pico W). The central base station acts as the link to the central database, where data is stored and evaluated to estimate fire risk and fire intensity. This is done through a machine learning model that was trained on historical wildfire statistics in California. The resulting system provides dynamic wildfire-risk estimations designed to support early detection and improve decision-making for emergency responders, homeowners, and land-management agencies.
+</p>
+
+
+							<footer>
+								<a href="#motivation" class="button scrolly">Motivation</a>
+							</footer>
+
+						</div>
+					</section>
+
+				<!-- Portfolio -->
+					<section id="motivation" class="two">
+						<div class="container">
+
+							<header>
+								<h2>Motivation</h2>
+							</header>
+							<p align="left">With the tragic losses that come as a result of wildfires, this project would be incredibly useful in saving lives, homes and ecosystems by preventing and mitigating these events early on. SAFE would allow for a fire risk factor prediction as well as a fire intensity prediction. By creating fast, localized risk assessment which pinpoints high risk areas, it can be used by homeowners, insurance companies and firefighters to map high risk areas and take precautionary measures.</p>
+
+
+
+						</div>
+					</section>
+
+
+					<section id="system" class="three">
+						<div class="container">
+
+							<header>
+								<h2>System</h2>
+							</header>
+
+							<h3 align="left">Architecture</h3>
+							<p align="left">The system consists of distributed sensor nodes placed in remote outdoor environments and a centralized base station. Each sensor node collects environmental data including temperature, humidity, soil moisture, pressure, and light levels to estimate vegetation density. The nodes communicate wirelessly via LoRa to a Raspberry Pi-based base station, which aggregates the data and forwards it to a cloud-hosted PostgreSQL database. This architecture ensures that data can be collected and analyzed in real-time even in areas without Wi-Fi coverage.</p>
+
+							<article class="item">
+								<a href="#" class="image fit"><img src="images/node1.png" alt="" /></a>
+								<header>
+									<h3>A sneak peek of what's inside a sensor node</h3>
+								</header>
+							</article>
+
+							<h3 align="left">Technical Components</h3>
+
+							<p align="left">
+								<b>Node:</b><br>
+								•  ESP32 Huzzah (Feather)<br>
+								•  Adafruit BME280 (Temperature, Humidity, and Pressure Sensor)<br>
+								•  Adafruit BH1750 Light Sensor<br>
+								•  Adafruit JST PH 2mm Soil Sensor<br>
+								•  Adafruit RFM95W LoRa Radio Transceiver<br><br>
+
+								Since all of our sensors came from Adafruit, we programmed the ESP32 to use Circuit Python as it contains all the needed libraries for seamless integration. The Adafruit BME280 THP Sensor,  BH1750 Light Sensor, and JST PH 2mm Soil Sensor were wired together using STEMMA connectors. They interfaced with the ESP32 through the I2C bus. On the other hand, the Adafruit RFM95W LoRa sensor used the SPI interface. The enclosure for the node was designed in Autodesk Fusion, with the goal of protecting the node from external weather conditions and providing an apparatus for outdoor testing.
+							</p>
+							
+							<article class="item">
+								<a href="#" class="image fit"><img src="images/render.png" alt="" /></a>
+								<header>
+									<h3>Our node enclosure rendering in Autodesk Fusion</h3>
+								</header>
+							</article>
+
+							<p align="left">
+								<b>Base Station:</b><br>
+								•  Raspberry Pi Pico W (for base station)<br>
+								•  Adafruit RFM95W LoRa Radio Transceiver<br><br>
+								Similar to the ESP32, we programmed the Raspberry Pi Pico W to run Circuit Python for library compatibility with the LoRa transceiver. The RFM95W also used the SPI interface on the Raspberry Pi.
+							</p>
+
+							<p align="left">
+								<b>LoRA Communication → Central Base Station →  Database → Dashboard</b><br>
+								1. Node sends a LoRA payload string containing sensor information<br>
+								2. Central Base Station receives the LoRA payload string and unpacks the sensor information<br>
+								3. Central Base Station sends processed sensor information to the Central Database, hosted in the cloud by Supabase<br><br>
+								During testing, LoRa enabled reliable cross-campus communication. Data was successfully sent across dorms. Another sample test case was sensor data being sent from outside Uris Hall to the base station inside a Uris classroom.
+							
+							</p>
+
+							<h3 align="left">Prototype</h3>
+
+							<p align="left">The prototype sensor node has been fully assembled and deployed in a controlled outdoor environment. Tests include:</p>
+							
+							<p align="left"><b>1. Light Intensity Test:</b> Increasing light levels correspond to lower vegetation density and decreased fire risk.
+								<article class="item">
+									<a href="#" class="image fit"><img src="images/lightintensity.png" alt="" /></a>
+									<header>
+										<h3>Light Intensity Test</h3>
+									</header>
+								</article>
+							</p>
+
+							<p align="left"><b>2. Temperature Test:</b> Using a heater to increase temperature shows a corresponding rise in fire risk.
+								<article class="item">
+									<a href="#" class="image fit"><img src="images/temperature.png" alt="" /></a>
+									<header>
+										<h3>Temperature Test</h3>
+									</header>
+								</article>
+							</p>
+
+							<p align="left"><b>3. Humidity Test:</b> Increasing relative humidity via a humidifier reduces fire risk.
+								<article class="item">
+									<a href="#" class="image fit"><img src="images/humidity.png" alt="" /></a>
+									<header>
+										<h3>Humidity Test</h3>
+									</header>
+								</article>
+							</p>
+
+							<p align="left"><b>4. Soil Moisture Test:</b> Adding water to the soil results in decreased fire risk.
+								<article class="item">
+									<a href="#" class="image fit"><img src="images/soilmoisture.png" alt="" /></a>
+									<header>
+										<h3>Soil Moisture Test</h3>
+									</header>
+								</article>
+							</p>
+
+						<p align="left">A dashboard displays the real-time sensor readings and fire-risk computations, updating every three seconds (note: in real-world deployment, data transmission intervals would be much longer for power conservation purposes; for purposes of demonstrating real-time changes, we reduced this interval to three seconds). Metrics displayed include temperature, humidity, pressure, light intensity, soil temperature, and soil moisture. The system demonstrates reliable predictions aligned with environmental changes.</p>
+						
+						<h3 align="left">Wildfire Prediction Model</h3>
+
+						<p align="left"><b>Step 1 - Collect Historical Fire Detection Data</b><br>
+						•  Download MODIS Active Fire CSV Data files from 
+							<a href="https://firms.modaps.eosdis.nasa.gov/country/" target="_blank" rel="noopener noreferrer">NASA FIRMS
+    						</a><br>
+						•  Country, year (United States, 2014 - 2024)<br>
+						•  Filter MODIS Fire Detection Data to only include California (latitude + longitude filtering)<br>
+						</p>
+
+						<p align="left"><b>Step 2 - Identify Unique Fire Events</b><br>
+						•  Apply DBSCAN clustering on latitudes, longitudes and timestamps to group individual fire pixels into distinct wildfire incidents<br>
+						•  Extract each incident’s ignition time (first detection) and maximum FRP
+						</p>
+
+						<p align="left"><b>Step 3 - Extract Pre-Ignition Environmental Variables</b><br>
+						•  Using Google Earth Engine, append temperature, humidity, EVI, soil moisture, maximum FRP using date + location from MODIS files (Offset sampling to 24 hours before ignition time to get data from the day before the incident).<br>
+						•  Clean and remove invalid data (empty cells)
+						</p>
+
+						<p align="left"><b>Step 4 - Generate Matching Non-fire Samples</b><br>
+						•  Sample random locations and dates in California (while avoiding fire grids with a safe time window)<br>
+						•  Apply the same Earth Engine extraction used in Step 3
+						</p>
+
+						<p align="left"><b>Step 5 - Build Machine Learning Dataset and Train Model</b><br>
+						•  Combine datasets and label data as fire/non-fire for training<br>
+						•  Create FRP regression target<br>
+						•  Split into training, validation and test sets<br>
+						•  Train for fire probability classification and FRP regression head
+						</p>
+
+						<p align="left"><b>Step 6 - Deploy Real-Time Inference Pipeline</b><br>
+						•  Fetch new sensor readings from Supabase<br>
+						•  Preprocess using trained scaler<br>
+						•  Run model inference<br>
+						•  Send wildfire risk (0-100) and FRP estimate back to the database<br>
+						</p>
+
+						<h3 align="left">Database and Dashboard</h3>
+						<p align="left">Within our Supabase PostgreSQL database, we created two tables with the schemas shown below: one for storing the raw sensor readings, and the other for storing fire risk and intensity computations. As the schemas show, each fire risk prediction row is tied to a specific sensor reading by “reading_id”, ensuring that the result can always be traced to its input data.</p>
+
+						<article class="item">
+							<a href="#" class=""><img src="images/db1.png" alt="" style="width: 420px; height: auto"/></a>
+							<a href="#" class=""><img src="images/db2.png" alt="" style="width: 400px; height: auto"/></a>
+							<a href="#" class=""><img src="images/db3.png" alt="" style="width: 400px; height: auto"/></a>
+						</article>
+
+						<p align="left">The dashboard was instead achieved using a Metabase (open-source) Docker Image running locally on our computer. It is possible to export the metabase components to a React dashboard or host the website online if desired, but for the purposes of demonstrating the functionality of our project this was not necessary, as we simply wanted to visualize the data. Each chart was produced using SQL commands, which are included in our code submission.</p>
+
+						</div>
+
+					
+					</section>
+
+
+					<section id="results" class="two">
+						<div class="container">
+
+							<header>
+								<h2>Results</h2>
+							</header>
+
+							<article class="item">
+								<a href="#" class="image fit"><img src="images/node.png" alt="" /></a>
+							</article>
+
+							<p align="left"></p>The deployed sensor network provides accurate real-time monitoring of wildfire-related environmental conditions. Early tests show the system effectively responds to variations in temperature, humidity, soil moisture, and light levels, with corresponding changes in fire risk predictions. The dashboard allows emergency responders, land managers, and homeowners to visualize risk factors dynamically, facilitating proactive mitigation strategies. The machine learning model shows promise in predicting fire risk and intensity, indicating potential for large-scale deployment across high-risk areas in California.</p>
+
+							
+
+
+						</div>
+					</section>
+
+					<section id="references" class="three">
+						<div class="container">
+
+							<header>
+								<h2>References</h2>
+							</header>
+
+							<p align="left">
+								ERA5-Land Hourly - ECMWF Climate Reanalysis  |  Earth Engine Data Catalog  |  Google for Developers. (2025). Google for Developers. https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_HOURLY<br><br>
+
+								MOD13Q1.061 Terra Vegetation Indices 16-Day Global 250m | Earth Engine Data Catalog. (n.d.). Google Developers. https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1<br><br>
+								
+								ECMWF. (2019, July 12). ERA5-Land hourly data from 1950 to present. Copernicus.eu. https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=overview<br><br>
+								
+								scikit-learn. (2017). sklearn.cluster.DBSCAN — scikit-learn 0.22 documentation. Scikit-Learn.org. https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html<br><br>
+
+								Python Installation. (2015). Google for Developers. https://developers.google.com/earth-engine/guides/python_install<br><br>
+								
+								ee.Image.sample  |  Google Earth Engine  |  Google for Developers. (2025). Google for Developers. https://developers.google.com/earth-engine/apidocs/ee-image-sample<br><br>
+
+								Module: tf.keras | TensorFlow Core v2.4.1. (n.d.). TensorFlow. https://www.tensorflow.org/api_docs/python/tf/keras<br><br>
+
+								scikit-learn. (2019). StandardScaler. Scikit-Learn.org. https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html<br><br>
+
+								Supabase. (2025). Supabase Docs. Supabase.com. https://supabase.com/docs<br><br>
+
+								Normalized Difference Vegetation Index - an overview | ScienceDirect Topics. (n.d.). www.sciencedirect.com. 
+							</p>
+
+						</div>
+					</section>
+
+
+				<!-- About Me -->
+					<section id="team" class="two">
+						<div class="container">
+
+							<header>
+								<h2>Our Team</h2>
+							</header>
+
+							<!-- <a href="#" class="image featured"><img src="images/pic08.jpg" alt="" /></a> -->
+
+
+							<div class="row">
+								<div class="4u 12u$(mobile)">
+									<article class="item">
+										<a href="#" class="image fit"><img src="images/Adrian.jpg" alt="" /></a>
+										<header>
+											<h3>Adrian Lazzi</h3>
+											<p>linkedin.com/in/adrianlazzi</p>
+										</header>
+									</article>
+								</div>
+								<div class="4u 12u$(mobile)">
+									<article class="item">
+										<a href="#" class="image fit"><img src="images/Saha.jpg" alt="" /></a>
+										<header>
+											<h3>Saha Dev Shanmugam</h3>
+											<p>linkedin.com/in/sahadevshanmugam</p>
+										</header>
+									</article>
+								</div>
+								<div class="4u$ 12u$(mobile)">
+									<article class="item">
+										<a href="#" class="image fit"><img src="images/Jary.jpg" alt="" /></a>
+										<header>
+											<h3>Jary Tolentino</h3>
+											<p>linkedin.com/in/jary-tolentino/</p>
+										</header>
+									</article>
+								</div>
+								<div class="4u$ 12u$(mobile)" style="float:none; margin:0 auto; clear:both;">
+									<article class="item">
+										<a href="#" class="image fit"><img src="images/Eric.jpg" alt="" /></a>
+										<header>
+											<h3>Eric Cheng</h3>
+											<p></p>
+										</header>
+									</article>
+								</div>
+
+							</div>
+
+						</div>
+					</section>
+
+				<!-- Contact -->
+					<section id="contact" class="four">
+						<div class="container">
+
+							<header>
+								<h2>Contact</h2>
+							</header>
+
+							<p align="left">
+								<strong>Adrian Lazzi: </strong>arl2223@columbia.edu</br>
+								<strong>Saha Dev Shanmugam: </strong>ss7654@columbia.edu</br>
+								<strong>Jary Tolentino: </strong>jt3577@columbia.edu</br>
+								<strong>Eric Cheng: </strong>hc3645@columbia.edu</br>
+								
+							</br>
+								<strong>Columbia University </strong><a href="http://www.ee.columbia.edu">Department of Electrical Engineering</a><br>
+								<!-- <strong>Class Website:</strong>
+									<a href="https://edblogs.columbia.edu/eecs4764-001-2019-3/">Columbia University EECS E4764 Fall '22 IoT</a></br> -->
+								<strong>Instructor:</strong> <a href="https://www.engineering.columbia.edu/faculty-staff/directory/xiaofan-fred-jiang">Professsor Xiaofan (Fred) Jiang</a>
+							</p>
+
+
+							<!-- <form method="post" action="#">
+								<div class="row">
+									<div class="6u 12u$(mobile)"><input type="text" name="name" placeholder="Name" /></div>
+									<div class="6u$ 12u$(mobile)"><input type="text" name="email" placeholder="Email" /></div>
+									<div class="12u$">
+										<textarea name="message" placeholder="Message"></textarea>
+									</div>
+									<div class="12u$">
+										<input type="submit" value="Send Message" />
+									</div>
+								</div>
+							</form> -->
+
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Footer -->
+			<div id="footer">
+
+				<!-- Copyright -->
+					<ul class="copyright">
+						<li>&copy; IoT Project | All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/jquery.scrollzer.min.js"></script>
+			<script src="assets/js/skel.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
